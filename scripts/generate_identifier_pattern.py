@@ -145,8 +145,8 @@ def main():
         f.write(f'    r"{patterns["start"]}"  # noqa: B950\n')
         f.write(")\n\n")
 
-        # Backward-compatible alias used by the lexer.
-        f.write("pattern = start_pattern\n")
+        # Backward-compatible full identifier pattern used by the lexer.
+        f.write('pattern = re.compile(f"{start_pattern.pattern}(?:{continue_pattern.pattern})?")\n')
 
 
 if __name__ == "__main__":
