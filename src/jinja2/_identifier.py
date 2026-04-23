@@ -13,5 +13,5 @@ start_pattern = re.compile(
     r"[\w\u2118\u212E\uA78E\uA78F\uABAB-\uABAF]"  # noqa: B950
 )
 
-# Backward-compatible alias used by the lexer.
-pattern = start_pattern
+# Backward-compatible full identifier pattern used by the lexer.
+pattern = re.compile(f"{start_pattern.pattern}(?:{continue_pattern.pattern})?")

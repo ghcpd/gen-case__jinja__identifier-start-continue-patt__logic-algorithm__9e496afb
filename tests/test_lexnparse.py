@@ -162,6 +162,16 @@ class TestLexer:
         else:
             pytest.raises(TemplateSyntaxError, env.from_string, t)
 
+    def test_name_tokenized_as_single_token(self, env):
+        stream = env.lexer.tokenize("{{ greeting }}")
+
+        next(stream)
+        assert stream.current.type == "name"
+        assert stream.current.value == "greeting"
+
+        next(stream)
+        assert stream.current.type == "variable_end"
+
     def test_lineno_with_strip(self, env):
         tokens = env.lex(
             """\
